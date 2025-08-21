@@ -1,0 +1,49 @@
+{% extends 'App/layouts/main.html' %}
+
+{% block title %}
+<title>register page.</title>
+{% endblock %}
+{% block content %}
+
+
+<section class="bg-light py-4 my-5" style="min-height: 600px;">
+  <div class="container">
+    <div class="row">
+      <div class="col-12">
+        <h4 class="mb-3">Cart Items</h4>
+        <hr style="border-color:#b8bfc2;">   
+      </div>
+       
+      
+        {{item}}   
+     
+      <table class="">
+        <tr>
+          <th>Image</th>
+          <th>Product Name</th>
+          <th>Unit</th>
+          <th>Remove</th>
+        </tr>
+          {% for item in favt %}
+
+          <tr>
+            <td><img src="{{item.product.product_image}}" height="75px" alt="{{item.product.name}}"> </td>
+            <td>{{item.product.name}}</td>
+            <td>{{item.product.selling_price | stringformat:"d" }}</td>
+            <td><a href="{% url 'removefav' item.id %}" onclick="return confirm('Are you sure want to delete')"
+              class="btn btn-danger btn-sm"><i class="fa fa-trash"></i>Remove </a></td>
+          </tr>
+
+          {% endfor %}
+          <tr>
+   
+          </tr>
+
+      </table>
+    </div>
+  </div>     
+
+</section>
+
+
+{% endblock %}

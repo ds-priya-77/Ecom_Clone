@@ -1,0 +1,36 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  {% block title %}
+
+   <title>Document</title>
+  {% endblock %}
+
+  {% load bootstrap5 %}
+  {% bootstrap_css %}
+  {% bootstrap_javascript %}
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+  
+ <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+
+<body>
+  
+
+{% include 'App/inc/nav.html' %}
+{% block content %}
+{% endblock %}
+
+
+
+{% block script %}
+{% endblock %}
+{% include 'App/inc/footer.html' %}
+</body>
+</html>

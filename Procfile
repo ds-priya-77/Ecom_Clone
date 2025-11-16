@@ -1,1 +1,1 @@
-web: gunicorn Ecom_Clone.wsgi
+web: gunicorn AmazonProject.wsgi:application

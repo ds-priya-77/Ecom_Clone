@@ -44,7 +44,7 @@ class Products(models.Model):
 
 class Cart(models.Model):
   user=models.ForeignKey(User,on_delete=models.CASCADE,related_name="user_carts")
-  product=models.ForeignKey(User,on_delete=models.CASCADE,related_name="product_carts")
+  product=models.ForeignKey(Products,on_delete=models.CASCADE,related_name="product_carts")
   product_qty=models.IntegerField(null=False,blank=False)
   created_at=models.DateTimeField(auto_now_add=True)
 
